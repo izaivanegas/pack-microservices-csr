@@ -18,6 +18,9 @@ public class CurrencyConversionController {
     private Environment environment;
 
 
+    @Autowired
+    CurrencyConversionProxy proxy;
+
     @GetMapping("/currency-conversion/from/{from}/to/{to}/quantity/{quantity}")
     public CurrencyConversion calculateCurrencyConverison(@PathVariable("from") String from, @PathVariable("to") String to, @PathVariable("quantity")BigDecimal quantity){
 
@@ -54,8 +57,18 @@ public class CurrencyConversionController {
     }
 
 
-    
+    @GetMapping("/currency-conversion-feign/from/{from}/to/{to}/quantity/{quantity}")
+    public CurrencyConversion calculateCurrencyConverisonFeigns(@PathVariable("from") String from, @PathVariable("to") String to, @PathVariable("quantity")BigDecimal quantity){
 
+        CurrencyConversion currencyConversion = proxy.retriveExchangeValue(from,to);
+
+        return new CurrencyConversion(currencyConversion.getId(), from, to,
+                currencyConversion.getConversionMultiple(), quantity,
+
+                currencyConversion.getConversionMultiple().multiply(quantity)
+                ,
+                currencyConversion.getEnviroment());
+    }
 
 
 }
