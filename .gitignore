@@ -1,0 +1,9 @@
+#Carpetas de configuracion de los IDES
+.idea/
+.vscode/
+
+*.iml
+*.ipr
+*.iws
+
+.DS_Store
